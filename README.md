@@ -13,11 +13,15 @@ Packages: `dio`, `go_router`, `shared_preferences` only.
 |---|---|---|
 | ![Login](docs/screenshots/login.png) | ![Home](docs/screenshots/home.png) | ![Upcoming](docs/screenshots/upcoming.png) |
 
-| Search: no results | Favourites | No internet |
-|---|---|---|
-| ![No results](docs/screenshots/no_results.png) | ![Favourites](docs/screenshots/favourites.png) | ![No internet](docs/screenshots/no_internet.png) |
+| Search: no results | Favourites | No internet | Drawer |
+|---|---|---|---|
+| ![No results](docs/screenshots/no_results.png) | ![Favourites](docs/screenshots/favourites.png) | ![No internet](docs/screenshots/no_internet.png) | ![Drawer](docs/screenshots/drawer.png) |
 
-Screen recording: [docs/recording.mp4](docs/recording.mp4)
+Screenshots are from the **release APK** running on an Android emulator.
+
+Screen recording (1:57, played at 1.25x): [docs/recording.webm](docs/recording.webm).
+It shows: no internet → message + Retry, upcoming anime with fallbacks, a search with
+no results, and two accounts (sara, omar) with different favourites.
 
 ## Project structure
 
