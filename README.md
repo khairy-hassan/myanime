@@ -19,9 +19,10 @@ Packages: `dio`, `go_router`, `shared_preferences` only.
 
 Screenshots are from the **release APK** running on an Android emulator.
 
-Screen recording (1:57, played at 1.25x): [docs/recording.webm](docs/recording.webm).
+Screen recording (1:56, played at 1.35x): [docs/recording.webm](docs/recording.webm).
 It shows: no internet → message + Retry, upcoming anime with fallbacks, a search with
-no results, and two accounts (sara, omar) with different favourites.
+no results, two accounts (sara, omar) with different favourites, and removing a
+favourite on the Favourites page until it shows "No favourites yet".
 
 ## Project structure
 
