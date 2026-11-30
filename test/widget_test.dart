@@ -1,30 +1,49 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:myanime_1/main.dart';
+import 'package:myanime_1/models/anime.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('Anime.fromJson reads a complete item', () {
+    final anime = Anime.fromJson({
+      'id': '1',
+      'attributes': {
+        'canonicalTitle': 'Cowboy Bebop',
+        'description': 'Space bounty hunters.',
+        'averageRating': '82.31',
+        'episodeCount': 26,
+        'posterImage': {'medium': 'https://example.com/1.jpg'},
+      },
+    });
+    expect(anime.title, 'Cowboy Bebop');
+    expect(anime.ratingLabel, '82.31');
+    expect(anime.episodeCount, 26);
+    expect(anime.posterUrl, 'https://example.com/1.jpg');
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  test('Anime.fromJson survives an upcoming anime full of nulls', () {
+    final anime = Anime.fromJson({
+      'id': '48903',
+      'attributes': {
+        'canonicalTitle': null,
+        'description': '',
+        'averageRating': null,
+        'episodeCount': null,
+        'posterImage': null,
+      },
+    });
+    expect(anime.title, 'Untitled');
+    expect(anime.description, 'No description');
+    expect(anime.ratingLabel, 'N/A');
+    expect(anime.episodesLabel, '? eps');
+    expect(anime.posterUrl, isNull);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  test('Anime.fromJson survives missing attributes', () {
+    final anime = Anime.fromJson({'id': '7'});
+    expect(anime.id, '7');
+    expect(anime.ratingLabel, 'N/A');
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('Anime.fromJson rejects an item without an id', () {
+    expect(() => Anime.fromJson({'attributes': {}}), throwsFormatException);
   });
 }

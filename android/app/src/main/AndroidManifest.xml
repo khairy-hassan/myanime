@@ -1,6 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Needed to call the Kitsu API in RELEASE builds.
+         Debug/profile builds get it from src/debug and src/profile manifests. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
-        android:label="myanime_1"
+        android:label="MyAnime"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
